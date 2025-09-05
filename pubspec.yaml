@@ -1,0 +1,55 @@
+name: nirantar_emi
+description: Nirantar EMI – EMI + Tax + Currency + Calculator
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+  flutter_native_splash: ^2.3.10
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+
+# Fixed: Changed from flutter_icons to flutter_launcher_icons
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/emi.png"
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: "assets/images/emi.png"
+  windows:
+    generate: true
+    image_path: "assets/images/emi.png"
+  macos:
+    generate: true
+    image_path: "assets/images/emi.png"
+
+flutter_native_splash:
+  color: "#0E7C66"
+  image: "assets/images/emi.png"
+  branding: "assets/images/emi.png"
+  color_dark: "#0E7C66"
+  image_dark: "assets/images/emi.png"
+  branding_dark: "assets/images/emi.png"
+  android_12:
+    image: "assets/images/emi.png"
+    icon_background_color: "#0E7C66"
+    image_dark: "assets/images/emi.png"
+    icon_background_color_dark: "#0E7C66"
+  web: false
