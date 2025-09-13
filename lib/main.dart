@@ -126,20 +126,153 @@ class _HomeShellState extends State<HomeShell> {
     _KarobarPage(),
   ];
   final _titles = const ['EMI', 'Convert', 'Calc', 'To-Do', 'Karobar'];
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
+      key: _scaffoldKey,
       appBar: AppBar(
         title: Text(_titles[_index]),
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 12),
-          child: Image.asset(
-            'assets/images/nirantar_emi_logo.png',
-            errorBuilder: (_, __, ___) =>
-                Icon(Icons.account_balance_wallet, color: cs.primary),
+        leading: GestureDetector(
+          onTap: () => _scaffoldKey.currentState?.openDrawer(),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 12),
+            child: Image.asset(
+              'assets/images/nirantar_emi_logo.png',
+              errorBuilder: (_, __, ___) =>
+                  Icon(Icons.account_balance_wallet, color: cs.primary),
+            ),
           ),
+        ),
+      ),
+      drawer: Drawer(
+        child: Column(
+          children: [
+            // Drawer Header
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(40),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [cs.primary, cs.primaryContainer],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: 30,
+                    backgroundColor: Colors.white,
+                    child: Image.asset(
+                      'assets/images/nirantar_emi_logo.png',
+                      width: 40,
+                      height: 40,
+                      errorBuilder: (_, __, ___) => Icon(
+                        Icons.account_balance_wallet,
+                        color: cs.primary,
+                        size: 30,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Nirantar EMI',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: cs.onPrimary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    'Your Financial Companion',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: cs.onPrimary.withOpacity(0.8),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // Navigation Items
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  _buildDrawerItem(
+                    icon: Icons.payments,
+                    title: 'EMI Calculator',
+                    index: 0,
+                    isSelected: _index == 0,
+                  ),
+                  _buildDrawerItem(
+                    icon: Icons.swap_horiz,
+                    title: 'Currency Converter',
+                    index: 1,
+                    isSelected: _index == 1,
+                  ),
+                  _buildDrawerItem(
+                    icon: Icons.calculate,
+                    title: 'Calculator',
+                    index: 2,
+                    isSelected: _index == 2,
+                  ),
+                  _buildDrawerItem(
+                    icon: Icons.checklist,
+                    title: 'To-Do List',
+                    index: 3,
+                    isSelected: _index == 3,
+                  ),
+                  _buildDrawerItem(
+                    icon: Icons.receipt_long,
+                    title: 'Karobar',
+                    index: 4,
+                    isSelected: _index == 4,
+                  ),
+
+                  const Divider(height: 32),
+
+                  // Additional options
+                  ListTile(
+                    leading: Icon(Icons.settings, color: cs.outline),
+                    title: const Text('Settings'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Settings coming soon!')),
+                      );
+                    },
+                  ),
+                  ListTile(
+                    leading: Icon(Icons.help_outline, color: cs.outline),
+                    title: const Text('Help & Support'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Help section coming soon!'),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+
+            // Footer
+            Container(
+              padding: const EdgeInsets.all(16),
+              child: Text(
+                'Version 1.0.0',
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: cs.outline),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
         ),
       ),
       body: _pages[_index],
@@ -156,6 +289,42 @@ class _HomeShellState extends State<HomeShell> {
             label: 'Karobar',
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildDrawerItem({
+    required IconData icon,
+    required String title,
+    required int index,
+    required bool isSelected,
+  }) {
+    final cs = Theme.of(context).colorScheme;
+
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+      decoration: isSelected
+          ? BoxDecoration(
+              color: cs.primaryContainer,
+              borderRadius: BorderRadius.circular(12),
+            )
+          : null,
+      child: ListTile(
+        leading: Icon(
+          icon,
+          color: isSelected ? cs.onPrimaryContainer : cs.outline,
+        ),
+        title: Text(
+          title,
+          style: TextStyle(
+            color: isSelected ? cs.onPrimaryContainer : null,
+            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+          ),
+        ),
+        onTap: () {
+          setState(() => _index = index);
+          Navigator.pop(context); // Close drawer
+        },
       ),
     );
   }
